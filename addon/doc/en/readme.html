@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DECtalk DTC-01 (1984)</title>
+</head>
+<body>
+<h1>DECtalk DTC-01 (1984)</h1>
+<p>An NVDA synthesizer driver for the DECtalk DTC-01, the first DECtalk, the machine Dennis Klatt built in 1984 and the voice of Perfect Paul.</p>
+
+<h2>What it sounds like</h2>
+<p>The original formant synthesizer, flat and buzzy, with DECtalk's own intonation. Three voices: Perfect Paul, Beautiful Betty and Huge Harry.</p>
+
+<h2>Requirements</h2>
+<ul>
+<li>NVDA 2024.1 or later.</li>
+<li>64-bit Windows. The engine is a 64-bit program, so the synthesizer is offered on 64-bit Windows only.</li>
+<li>Nothing else. The engine travels inside the add-on, in <code>synthDrivers\dectalkDtc01Say\bin</code>, and nothing is registered or installed.</li>
+</ul>
+
+<h2>Using it</h2>
+<p>Choose "DECtalk DTC-01 (1984)" in NVDA's synthesizer dialog (NVDA+control+s), then pick a voice in the voice setting. Voice, rate, pitch and volume are all in the settings ring as well.</p>
+<p>Rate and pitch are sent to the engine as DECtalk's own commands, so they behave the way they did on the hardware: the rate is DECtalk's words per minute, from 75 to 600, and the pitch is its average pitch in hertz around each voice's own default.</p>
+
+<h2>How it works</h2>
+<p>The engine is a 64-bit DLL with the classic DECtalk API, plus a console front end called say.exe. The classic API reports through Windows messages to a window handle, which would mean running a window and a message pump inside NVDA, so this driver uses the front end instead: it runs say.exe as a hidden child process with a WAV output, reads the samples and plays them through NVDA. A crash in the engine cannot take NVDA down.</p>
+<p>Text is rendered in sentence-sized pieces, so the first words are heard while the rest of a long utterance is still being rendered.</p>
+
+<h2>Notes</h2>
+<ul>
+<li>Each piece starts a new process, so there is a short delay before speech begins.</li>
+<li>Index marks are placed by the position of each piece in the utterance, not reported by the engine, so cursor tracking during say all is approximate.</li>
+<li>Interrupting speech stops the audio and ends the engine process.</li>
+</ul>
+
+<h2>Developer</h2>
+<p>Muhammed Musthafa R V Edappal</p>
+<ul>
+<li>GitHub: <a href="https://github.com/muhammedmusthafarvedappal">https://github.com/muhammedmusthafarvedappal</a></li>
+<li>Telegram: <a href="https://t.me/nvda11blindsexp11">https://t.me/nvda11blindsexp11</a></li>
+<li>Email: <a href="mailto:muhammedmuthu888@gmail.com">muhammedmuthu888@gmail.com</a></li>
+</ul>
+<p>The engine is DECtalk DTC-01 Reborn by the DECtalk DTC-01 Reborn project: <a href="https://github.com/rommix0/DECtalk-DTC-01-Reborn">https://github.com/rommix0/DECtalk-DTC-01-Reborn</a></p>
+
+<h2>Licences</h2>
+<p>DECtalk DTC-01 Reborn is published at github.com/rommix0/DECtalk-DTC-01-Reborn and the repository states no licence. The engine is carried as that project published it. The driver code in this add-on is free to use and change.</p>
+</body>
+</html>
